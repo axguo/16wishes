@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>16 Wishes (Taper #16)</title>
+
+<!-- “16 Wishes” Copyright (C) 2026 Alicia Guo
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright 
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+This is from Taper #16: For Good Measure, Spring 2026:
+
+https://taper.badquar.to/16/16wishes.html
+
+16 years carries the significance of coming of age, yet I feel it just as strongly a decade later at 26. I find that the wishes I have in life grow with me as well, and this birthday I plan on making a wish for each year I've been alive.
+
+-->
+
+<style>
+	body { margin:0 ; overflow:hidden }
+	a { color:#eee ; text-decoration:none }
+	header { margin:0 ; padding:0 ; background-color:#444 ; color:#bbb ;
+		position:relative ; z-index:1000 }
+	header > h1 { margin:0 ; font-size:12px ; font-family:sans-serif ;
+		border-bottom:1px #999 solid ; padding:5px 10px ; line-height:17px }
+</style>
+</head>
+<body>
+<header id=nav>
+	<h1>
+		<a href="prev.html">&lt;&lt;</a> &nbsp; 
+		<a href="index.html">Taper #16 :
+		For Good Measure</a> : Spring 2026 &nbsp; 
+		<a href="next.html">&gt;&gt;</a><br>
+		<a href="title_of_your_work.html">“16 Wishes”</a> by
+		<a href="about.html#authorlastname">Alicia Guo</a>
+	</h1>
+</header>
+<div id="r"></div><div id="w">make a wish</div>
+<style>body{width:100vw;height:100vh;perspective:2000px}#w{font-family:serif;position:fixed;top:55%;left:50%;transform:translateX(-50%);color:#555;font-size:1.3em}#r{position:relative;width:100%;height:100%;transform-style:preserve-3d}.c{position:absolute;transform-style:preserve-3d;font-size:3em}</style>
+<script>
+I="I wish "
+w=[I+"someone had told me it's truly a sweet 26",I+"I could have known my mom at 16",I+"for one last hoorah",I+"for an abundance of sun, always",I+"that you could love my favorite show",I+"to create so much art, too much",I+"I could be someone who just knows",I+"to be a better cheerleader",I+"to be in a place long enough to grow perilla",I+"I was by the ocean, right now, forever",I+"I hadn't deleted so many photos",I+"to feel even more envious",I+"to be young and hungry",I+"to be braver every day",I+"that I had asked them for their recipes",I+"that your wish comes true"]
+c=document.querySelector('#r')
+W=c.clientWidth
+r=W/4
+x=W/2
+b=0
+l=16
+i=document.querySelector('#w')
+for(j=0;j<16;j++){
+d=document.createElement('span')
+d.className='c'
+a=2*Math.PI/16*j
+X=Math.cos(a)*r
+Z=Math.sin(a)*r
+D=d.dataset
+D.x=X
+D.z=Z
+s=d.style
+s.left=x+'px'
+s.top=c.clientHeight/2+'px'
+s.transform=`translate(-50%,-50%) translate3d(${X}px,0,${Z}px)`
+d.textContent='🕯️'
+c.appendChild(d)}
+function blow(){if(!l)return
+b+=1/16
+if(b>1)b=1
+document.body.style.background=`rgba(0,0,0,${b})`
+for(n=0;n<16;n++){
+j=Math.random()*16|0
+d=c.children[j]
+if(d.textContent=='🕯️'){
+d.innerHTML='<span style="font-size:.4em;writing-mode:vertical-lr;text-orientation:upright;letter-spacing:-.2em">'+w[Math.random()*w.length|0]+'</span>'
+if(--l==0)i.textContent='I wish that your wish comes true'
+break}}}function spin(T){
+c.style.transform=`rotateX(-20deg) rotateY(${T/50}deg)`;
+[...c.children].forEach(d=>{
+D=d.dataset
+d.style.transform=`translate(-50%,-50%) translate3d(${D.x}px,0,${D.z}px) rotateY(${-T/50}deg)`;
+});requestAnimationFrame(spin)}
+addEventListener('click',blow)
+spin()</script>
+</body>
+</html>
